@@ -57,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         {currentMode !== 'menu' && (
-          <button onClick={() => { sound.playClick(); setGameMode('menu'); }}
+          <button onClick={() => { sound.playClick(); setGameMode('menu'); }} aria-label="Menu"
             className="flex items-center gap-1 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all hover:scale-105 active:scale-95" title="Menu">
             <Home className="w-3.5 h-3.5 text-sky-400" />
             <span className="hidden md:inline">Menu</span>
@@ -70,7 +70,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <span>{saveData.speedUnit}</span>
         </button>
 
-        <button onClick={() => { sound.playClick(); setGameMode('shop'); }}
+        <button onClick={() => { sound.playClick(); setGameMode('shop'); }} aria-label="Garage"
           className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all hover:scale-105 active:scale-95 border ${
             currentMode === 'shop' ? 'bg-sky-600 border-sky-400 text-white shadow-lg shadow-sky-500/30' : 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-200'
           }`}>
@@ -78,7 +78,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <span className="hidden sm:inline">Garage</span>
         </button>
 
-        <button onClick={() => { sound.playClick(); setGameMode('trophies'); }}
+        <button onClick={() => { sound.playClick(); setGameMode('trophies'); }} aria-label="Records"
           className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all hover:scale-105 active:scale-95 border ${
             currentMode === 'trophies' ? 'bg-amber-600 border-amber-400 text-white shadow-lg shadow-amber-500/30' : 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-200'
           }`}>
