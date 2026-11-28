@@ -108,6 +108,8 @@ export const GameHUD: React.FC<GameHUDProps> = ({
             </div>
           </div>
           <button onClick={() => { sound.playClick(); onTogglePause(); }}
+            aria-label={isPaused ? 'Reprendre la partie' : 'Mettre en pause'}
+            title={isPaused ? 'Reprendre la partie' : 'Mettre en pause'}
             className="pointer-events-auto p-2.5 bg-slate-950/90 hover:bg-slate-900 border border-slate-800 rounded-xl shadow-xl transition-all hover:scale-105 active:scale-95 cursor-pointer">
             {isPaused
               ? <Play  className="w-5 h-5 text-emerald-400 fill-current" />

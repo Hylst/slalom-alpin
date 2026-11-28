@@ -18,6 +18,13 @@ export const MainMenu: React.FC<MainMenuProps> = ({ setGameMode, setTrackMode, s
   const currentSkis = SHOP_ITEMS.find(i => i.id === saveData.equippedSkis) || SHOP_ITEMS[4];
   const currentSpray = SHOP_ITEMS.find(i => i.id === saveData.equippedSpray) || SHOP_ITEMS[8];
 
+  const activateOnKey = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      event.currentTarget.click();
+    }
+  };
+
   return (
     <div className="min-h-screen pt-20 pb-8 px-3 sm:px-8 max-w-7xl mx-auto flex flex-col justify-between items-center relative">
       {/* Fond décoratif montagne */}
@@ -61,7 +68,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({ setGameMode, setTrackMode, s
       {/* Cartes de mode */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 w-full max-w-5xl my-8 sm:my-10">
         {/* Carrière */}
-        <div onClick={() => { sound.playClick(); setTrackMode('career'); setGameMode('levels'); }}
+        <div role="button" tabIndex={0} onKeyDown={activateOnKey} onClick={() => { sound.playClick(); setTrackMode('career'); setGameMode('levels'); }}
           className="group relative bg-gradient-to-b from-slate-900 to-slate-950 hover:from-sky-950/80 hover:to-slate-900 border-2 border-slate-800 hover:border-sky-500 rounded-3xl p-6 sm:p-8 cursor-pointer transition-all duration-300 hover:-translate-y-2 shadow-xl hover:shadow-sky-500/20 flex flex-col justify-between overflow-hidden">
           <div className="absolute -right-6 -bottom-6 w-36 h-36 bg-sky-500/10 rounded-full blur-2xl group-hover:bg-sky-500/20 transition-all" />
           <div>
@@ -83,7 +90,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({ setGameMode, setTrackMode, s
         </div>
 
         {/* Descente Infinie */}
-        <div onClick={() => { sound.playClick(); setTrackMode('endless'); setGameMode('playing'); }}
+        <div role="button" tabIndex={0} onKeyDown={activateOnKey} onClick={() => { sound.playClick(); setTrackMode('endless'); setGameMode('playing'); }}
           className="group relative bg-gradient-to-b from-slate-900 to-slate-950 hover:from-indigo-950/80 hover:to-slate-900 border-2 border-slate-800 hover:border-indigo-500 rounded-3xl p-6 sm:p-8 cursor-pointer transition-all duration-300 hover:-translate-y-2 shadow-xl hover:shadow-indigo-500/20 flex flex-col justify-between overflow-hidden">
           <div className="absolute -right-6 -bottom-6 w-36 h-36 bg-indigo-500/10 rounded-full blur-2xl group-hover:bg-indigo-500/20 transition-all" />
           <div>
@@ -105,7 +112,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({ setGameMode, setTrackMode, s
         </div>
 
         {/* Labo Sandbox */}
-        <div onClick={() => { sound.playClick(); setTrackMode('custom'); setGameMode('builder'); }}
+        <div role="button" tabIndex={0} onKeyDown={activateOnKey} onClick={() => { sound.playClick(); setTrackMode('custom'); setGameMode('builder'); }}
           className="group relative bg-gradient-to-b from-slate-900 to-slate-950 hover:from-amber-950/80 hover:to-slate-900 border-2 border-slate-800 hover:border-amber-500 rounded-3xl p-6 sm:p-8 cursor-pointer transition-all duration-300 hover:-translate-y-2 shadow-xl hover:shadow-amber-500/20 flex flex-col justify-between overflow-hidden">
           <div className="absolute -right-6 -bottom-6 w-36 h-36 bg-amber-500/10 rounded-full blur-2xl group-hover:bg-amber-500/20 transition-all" />
           <div>
