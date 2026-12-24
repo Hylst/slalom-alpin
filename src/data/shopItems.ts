@@ -26,13 +26,13 @@ export const SHOP_ITEMS: ShopItem[] = [
   },
   {
     id: 'suit_cyber',
-    name: 'Cyber Néon 2077',
+    name: 'Cyber 2077',
     category: 'suit',
     price: 600,
     unlocked: false,
     icon: 'Zap',
     previewColor: '#a855f7',
-    description: 'Exo-combinaison polymère avec liserés néon. Contrôle de carre inégalé.',
+    description: 'Exo-combinaison polymère avec liserés lumineux. Contrôle de carre inégalé.',
     statsBonus: { topSpeed: 1.05, turnHandling: 1.15, boostPower: 1.1 }
   },
   {
