@@ -35,7 +35,7 @@ export function loadUserData(): UserSaveData {
     const parsed = JSON.parse(raw);
     return { ...DEFAULT_SAVE, ...parsed };
   } catch (e) {
-    console.error('Échec du chargement', e);
+    console.warn('Échec du chargement', e);
     return DEFAULT_SAVE;
   }
 }
@@ -44,7 +44,7 @@ export function saveUserData(data: UserSaveData) {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify(data));
   } catch (e) {
-    console.error('Échec de la sauvegarde', e);
+    console.warn('Échec de la sauvegarde', e);
   }
 }
 
@@ -54,7 +54,7 @@ export function loadLeaderboards(): Record<string, HighScoreEntry[]> {
     if (!raw) return DEFAULT_LEADERBOARD;
     return JSON.parse(raw);
   } catch (e) {
-    console.error('Échec chargement classement', e);
+    console.warn('Échec chargement classement', e);
     return DEFAULT_LEADERBOARD;
   }
 }
@@ -68,6 +68,6 @@ export function addHighScore(trackId: string, entry: HighScoreEntry) {
   try {
     localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(boards));
   } catch (e) {
-    console.error('Échec sauvegarde classement', e);
+    console.warn('Échec sauvegarde classement', e);
   }
 }
