@@ -189,7 +189,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({ setGameMode, setTrackMode, s
       <div className="mt-6 text-center opacity-60 hover:opacity-100 transition-opacity">
         <p className="text-xs text-slate-400 flex items-center justify-center gap-1.5">
           <Code className="w-3.5 h-3.5 text-sky-500" />
-          Créé par <strong className="text-sky-400">Hylst - Geoffroy</strong> avec l'aide d'une IA
+          Créé par <strong className="text-sky-400">Hylst - Geoffroy</strong> avec l'aide d'une IA · Graphismes générés par IA
           <Heart className="w-3 h-3 text-rose-500 fill-rose-500" />
         </p>
       </div>
